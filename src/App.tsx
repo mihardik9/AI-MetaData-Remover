@@ -9,6 +9,7 @@ import {
   RefreshCw,
   Image as ImageIcon,
   Scissors,
+  FileText,
 } from 'lucide-react';
 import { ProcessedImage, SanitizationConfig } from './types';
 import { analyzeImageMetadata } from './lib/metadataParser';
@@ -20,6 +21,7 @@ import { MetadataModal } from './components/MetadataModal';
 import { ThemeToggle } from './components/ThemeToggle';
 import { SeoKnowledgeSection } from './components/SeoKnowledgeSection';
 import { HyphenRemover } from './components/HyphenRemover';
+import { PdfRemover } from './components/PdfRemover';
 import { AdBanner } from './components/AdBanner';
 import { useRouter, Link } from './lib/router';
 import { getSeoConfigForPath } from './lib/seoConfig';
@@ -30,7 +32,7 @@ export default function App() {
   const routeConfig = getSeoConfigForPath(pathname);
   useSeoHead(routeConfig);
 
-  const [activeTool, setActiveTool] = useState<'image' | 'hyphen'>(routeConfig.activeTool);
+  const [activeTool, setActiveTool] = useState<'image' | 'pdf' | 'hyphen'>(routeConfig.activeTool);
   const [currentImage, setCurrentImage] = useState<ProcessedImage | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [inspectImage, setInspectImage] = useState<ProcessedImage | null>(null);
@@ -203,12 +205,14 @@ export default function App() {
     setCurrentImage(null);
   };
 
-  const handleTabSwitch = (tool: 'image' | 'hyphen') => {
+  const handleTabSwitch = (tool: 'image' | 'pdf' | 'hyphen') => {
     setActiveTool(tool);
     if (tool === 'hyphen') {
       navigate('/ai-hyphen-remover');
+    } else if (tool === 'pdf') {
+      navigate('/pdf-metadata-remover');
     } else {
-      if (pathname === '/ai-hyphen-remover') {
+      if (pathname === '/ai-hyphen-remover' || pathname === '/pdf-metadata-remover') {
         navigate('/');
       }
     }
@@ -252,33 +256,47 @@ export default function App() {
         <div className="flex justify-center mb-6 sm:mb-8">
           <nav
             aria-label="Tool selection"
-            className="inline-flex p-1 rounded-xl bg-neutral-200/80 dark:bg-neutral-800/80 border border-neutral-300/60 dark:border-neutral-700/60 shadow-2xs"
+            className="inline-flex flex-wrap justify-center gap-1 p-1 rounded-xl bg-neutral-200/80 dark:bg-neutral-800/80 border border-neutral-300/60 dark:border-neutral-700/60 shadow-2xs"
           >
             <button
               type="button"
               id="tab-image-metadata"
               onClick={() => handleTabSwitch('image')}
-              className={`px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+              className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
                 activeTool === 'image'
                   ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 shadow-xs'
                   : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
               }`}
             >
-              <ImageIcon className="w-4 h-4" />
+              <ImageIcon className="w-4 h-4 shrink-0" />
               <span>Image Metadata Remover</span>
+            </button>
+
+            <button
+              type="button"
+              id="tab-pdf-metadata"
+              onClick={() => handleTabSwitch('pdf')}
+              className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
+                activeTool === 'pdf'
+                  ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 shadow-xs'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
+              }`}
+            >
+              <FileText className="w-4 h-4 shrink-0" />
+              <span>PDF Metadata Remover</span>
             </button>
 
             <button
               type="button"
               id="tab-hyphen-remover"
               onClick={() => handleTabSwitch('hyphen')}
-              className={`px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+              className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
                 activeTool === 'hyphen'
                   ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 shadow-xs'
                   : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
               }`}
             >
-              <Scissors className="w-4 h-4" />
+              <Scissors className="w-4 h-4 shrink-0" />
               <span>AI Hyphen Remover</span>
             </button>
           </nav>
@@ -384,6 +402,13 @@ export default function App() {
               <SeoKnowledgeSection routeConfig={routeConfig} />
             )}
           </>
+        ) : activeTool === 'pdf' ? (
+          <>
+            <PdfRemover routeConfig={routeConfig} />
+            {routeConfig.path !== '/' && (
+              <SeoKnowledgeSection routeConfig={routeConfig} />
+            )}
+          </>
         ) : (
           <>
             <HyphenRemover />
@@ -429,6 +454,9 @@ export default function App() {
             </Link>
             <Link to="/ai-tag-remover" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
               AI Tag Remover
+            </Link>
+            <Link to="/pdf-metadata-remover" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
+              PDF Metadata Remover
             </Link>
             <Link to="/ai-hyphen-remover" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
               AI Hyphen Remover

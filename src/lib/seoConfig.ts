@@ -5,7 +5,7 @@ export interface RouteSeoConfig {
   metaDescription: string;
   h1: string;
   subtitle: string;
-  activeTool: 'image' | 'hyphen';
+  activeTool: 'image' | 'pdf' | 'hyphen';
   badgeText: string;
   keywords: string;
   ogTitle: string;
@@ -15,7 +15,7 @@ export interface RouteSeoConfig {
   featurePillars: {
     title: string;
     description: string;
-    icon: 'quality' | 'shield' | 'lock' | 'camera' | 'code' | 'sparkles' | 'sliders';
+    icon: 'quality' | 'shield' | 'lock' | 'camera' | 'code' | 'sparkles' | 'sliders' | 'file';
   }[];
   contentSections: {
     heading: string;
@@ -697,6 +697,87 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
       {
         question: 'Is my text sent to a remote server or logged?',
         answer: 'No. All text processing occurs strictly in your device browser memory. Your confidential copy, essays, and drafts never leave your screen.',
+      },
+    ],
+  },
+
+  '/pdf-metadata-remover': {
+    path: '/pdf-metadata-remover',
+    canonicalUrl: `${BASE_CANONICAL_DOMAIN}/pdf-metadata-remover`,
+    title: 'PDF Metadata Remover – Strip Author, Creator & XMP Online | AIremover',
+    metaDescription: 'Remove hidden PDF metadata including Author, Title, Subject, Keywords, Creator, Producer, timestamps, and XMP XML streams directly in your browser with 100% privacy.',
+    h1: 'PDF Metadata Remover',
+    subtitle: 'Strip hidden Document Info fields, author names, editing timestamps, XMP XML metadata streams, and private app data from PDF files without leaving your browser.',
+    activeTool: 'pdf',
+    badgeText: '100% Client-Side • Info Dict, XMP & PieceInfo Purged',
+    keywords: 'PDF metadata remover, remove PDF metadata, strip PDF author, PDF XMP remover, clean PDF properties, delete PDF creator producer, online PDF metadata cleaner',
+    ogTitle: 'PDF Metadata Remover – Strip Author, Creator & XMP Online | AIremover',
+    ogDescription: 'Strip hidden Document Info fields, author names, timestamps, and XMP XML metadata streams from PDF files directly in your browser.',
+    sectionHeading: 'How Client-Side PDF Metadata Removal Works',
+    sectionDescription: 'Understand what hidden data lives inside PDF headers and XMP packets, and how AIremover removes it without modifying page content.',
+    featurePillars: [
+      {
+        title: 'Document Info Cleared',
+        description: 'Deletes standard Info Dictionary entries (Title, Author, Subject, Keywords, Creator, Producer) plus custom keys and dates.',
+        icon: 'file',
+      },
+      {
+        title: 'XMP & PieceInfo Purged',
+        description: 'Removes embedded Adobe XMP XML metadata packets from both catalog and pages, as well as private application PieceInfo blocks.',
+        icon: 'shield',
+      },
+      {
+        title: 'Verified Locally in RAM',
+        description: 'Re-parses the cleaned PDF bytes immediately in browser memory to verify remaining metadata counts with zero server uploads.',
+        icon: 'lock',
+      },
+    ],
+    contentSections: [
+      {
+        heading: 'What Hidden Metadata Is Stored Inside a PDF?',
+        body: [
+          'PDF documents store far more than visible text and graphics. Whenever you export a document from Microsoft Word, Google Docs, macOS Preview, Adobe Acrobat, InDesign, or an AI-assisted export tool, the file embeds a Document Information Dictionary (/Info) containing Title, Author, Subject, Keywords, Creator, Producer, CreationDate, and ModDate.',
+          'Many workflows also write an XML-based XMP Metadata stream (/Metadata) inside the PDF catalog or individual pages. That XML packet frequently mirrors author emails, software version numbers, editing history dates, document UUIDs, and copyright claims—plus private /PieceInfo blocks inserted by creative applications.',
+        ],
+      },
+      {
+        heading: 'Why Strip PDF Metadata Before Sharing?',
+        body: [
+          'Sharing raw PDFs can unintentionally reveal personal names, company internal usernames, exact creation/revision schedules, software licenses, or confidential draft titles hidden in the file properties panel.',
+          'Whether you are submitting a resume, sending a legal contract, publishing a whitepaper, or distributing a client deliverable, scrubbing metadata ensures recipients only see the intended pages.',
+        ],
+      },
+      {
+        heading: 'Selective Cleaning & Post-Clean Verification',
+        body: [
+          'AIremover lets you choose exactly which layers to purge: Document Info fields (including custom keys), Creation and Modification timestamps, XMP XML metadata streams, and application-specific PieceInfo dictionaries. Toggle any option and your loaded PDF updates immediately.',
+          'After writing the cleaned PDF bytes, the tool re-opens the output in memory to confirm the exact number of metadata entries remaining.',
+        ],
+      },
+      {
+        heading: 'Limitations & Encrypted Documents',
+        body: [
+          'AIremover removes file-level metadata dictionaries, timestamps, XMP packets, and PieceInfo blocks while preserving pages, text, fonts, images, and layout. It does not alter visible text inside pages, redact images, or modify password-protected PDFs.',
+          'If a PDF is encrypted or password-protected, unlock it first before uploading it for metadata removal.',
+        ],
+      },
+    ],
+    faqList: [
+      {
+        question: 'Does removing PDF metadata change text, fonts, or layout?',
+        answer: 'No. AIremover only removes non-visual metadata dictionaries, XMP XML streams, and optional PieceInfo blocks. Page dimensions, text, fonts, embedded images, and layout stay intact.',
+      },
+      {
+        question: 'What is the difference between PDF Info Dictionary and XMP metadata?',
+        answer: 'The Info Dictionary holds classic key-value fields such as Author, Title, Creator, Producer, and Dates. XMP is a newer XML metadata packet embedded inside the PDF catalog or pages that can store duplicate or richer provenance details.',
+      },
+      {
+        question: 'Are confidential PDFs uploaded to a server?',
+        answer: 'No. All parsing, cleaning, and verification runs 100% locally inside your web browser memory using JavaScript. Your PDF never leaves your device.',
+      },
+      {
+        question: 'Can this tool clean password-protected PDFs?',
+        answer: 'No. Encrypted PDFs must be unlocked before metadata can be inspected or stripped in the browser.',
       },
     ],
   },

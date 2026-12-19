@@ -6,6 +6,7 @@ import {
   Lock,
   CheckCircle2,
   FileCode,
+  FileText,
   Camera,
   Layers,
   Sparkles,
@@ -45,6 +46,8 @@ export const SeoKnowledgeSection: React.FC<SeoKnowledgeSectionProps> = ({ routeC
         return <FileCode className="w-5 h-5 text-purple-600 dark:text-purple-400" />;
       case 'sparkles':
         return <Sparkles className="w-5 h-5 text-amber-500 dark:text-amber-400" />;
+      case 'file':
+        return <FileText className="w-5 h-5 text-rose-600 dark:text-rose-400" />;
       case 'sliders':
       default:
         return <SlidersHorizontal className="w-5 h-5 text-neutral-700 dark:text-neutral-300" />;
@@ -161,7 +164,7 @@ export const SeoKnowledgeSection: React.FC<SeoKnowledgeSectionProps> = ({ routeC
         <h3 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-4 text-center">
           Related Online Tools &amp; Guides
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <Link
             to="/ai-metadata-remover"
             className={`p-3.5 rounded-xl bg-white dark:bg-neutral-900 border transition-all group flex items-start gap-3 ${
@@ -326,6 +329,27 @@ export const SeoKnowledgeSection: React.FC<SeoKnowledgeSectionProps> = ({ routeC
               </span>
               <span className="text-[11px] text-neutral-500 dark:text-neutral-400 block mt-0.5">
                 Clean em dashes &amp; en dashes in AI text
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            to="/pdf-metadata-remover"
+            className={`p-3.5 rounded-xl bg-white dark:bg-neutral-900 border transition-all group flex items-start gap-3 ${
+              routeConfig.path === '/pdf-metadata-remover'
+                ? 'border-neutral-900 dark:border-neutral-100 ring-1 ring-neutral-900 dark:ring-neutral-100'
+                : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600'
+            }`}
+          >
+            <div className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center shrink-0 group-hover:bg-neutral-900 group-hover:text-white dark:group-hover:bg-neutral-100 dark:group-hover:text-neutral-900 transition-colors">
+              <FileText className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100 block group-hover:underline">
+                PDF Metadata Remover
+              </span>
+              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 block mt-0.5">
+                Strip author, creator, dates &amp; XMP XML
               </span>
             </div>
           </Link>
