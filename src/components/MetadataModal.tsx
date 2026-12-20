@@ -10,7 +10,7 @@ interface MetadataModalProps {
 export const MetadataModal: React.FC<MetadataModalProps> = ({ image, onClose }) => {
   if (!image) return null;
 
-  const { analysis } = image;
+  const { analysis, postAnalysis } = image;
 
   return (
     <div
@@ -74,13 +74,27 @@ export const MetadataModal: React.FC<MetadataModalProps> = ({ image, onClose }) 
               </div>
               <p className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                0 AI tags • 0 C2PA manifests • Clean
+                {postAnalysis ? `${postAnalysis.tagsFound.length} metadata entries detected` : 'Output scan unavailable'}
               </p>
               <div className="mt-2 text-[11px] text-neutral-500 dark:text-neutral-400">
-                Exact pixel raster preserved with 100% quality
+                {image.reencoded ? 'Re-encoded output' : 'Original image data kept when supported'}
               </div>
             </div>
           </div>
+
+          {postAnalysis && postAnalysis.tagsFound.length > 0 && (
+            <section aria-label="Metadata detected in the output">
+              <h4 className="mb-2 font-semibold">Metadata detected in the output</h4>
+              <dl className="space-y-2">
+                {postAnalysis.tagsFound.map((tag, index) => (
+                  <div key={index}>
+                    <dt className="font-medium">{tag.label}</dt>
+                    <dd className="break-words">{tag.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
 
           {/* AI Generator & Provenance */}
           {analysis.generatorName && (

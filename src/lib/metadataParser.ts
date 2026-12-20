@@ -106,15 +106,16 @@ function parsePng(bytes: Uint8Array, tags: MetadataTag[], rawChunks: string[]) {
   let offset = 8; // skip 8-byte PNG header
   const decoder = new TextDecoder('utf-8', { fatal: false });
 
-  while (offset + 8 <= bytes.length) {
-    const length = (bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3];
+  const view = new DataView(bytes.buffer);
+  while (offset + 12 <= bytes.length) {
+    const length = view.getUint32(offset);
     offset += 4;
     const chunkType = String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
     offset += 4;
 
     rawChunks.push(chunkType);
 
-    if (offset + length > bytes.length) break;
+    if (offset + length + 4 > bytes.length) break;
 
     const chunkData = bytes.subarray(offset, offset + length);
 

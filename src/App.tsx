@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   ShieldCheck,
   Sparkles,
@@ -24,17 +24,81 @@ import { HyphenRemover } from './components/HyphenRemover';
 import { PdfRemover } from './components/PdfRemover';
 import { AdBanner } from './components/AdBanner';
 import { useRouter, Link } from './lib/router';
-import { getSeoConfigForPath } from './lib/seoConfig';
+import { getSeoConfigForPath, type RouteSeoConfig } from './lib/seoConfig';
 import { useSeoHead } from './lib/useSeoHead';
 
+function detectImageType(bytes: Uint8Array) {
+  const png = [137, 80, 78, 71, 13, 10, 26, 10];
+  if (png.every((value, index) => bytes[index] === value)) return 'image/png';
+  if (bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return 'image/jpeg';
+  const header = String.fromCharCode(...bytes);
+  if (header.startsWith('RIFF') && header.slice(8, 12) === 'WEBP') return 'image/webp';
+  if (header.slice(4, 8) === 'ftyp' && ['avif', 'avis'].includes(header.slice(8, 12))) return 'image/avif';
+  return undefined;
+}
+
+export function NotFound() {
+  return (
+    <main className="mx-auto max-w-3xl space-y-4 px-4 py-16">
+      <h1 className="text-3xl font-bold">Page not found</h1>
+      <p>The requested page may have moved. Find the image, PDF and text tools on the AIremover homepage.</p>
+      <a href="/" className="underline">Return to AIremover</a>
+    </main>
+  );
+}
+
 export default function App() {
-  const { pathname, navigate } = useRouter();
+  const { pathname } = useRouter();
   const routeConfig = getSeoConfigForPath(pathname);
   useSeoHead(routeConfig);
 
-  const [activeTool, setActiveTool] = useState<'image' | 'pdf' | 'hyphen'>(routeConfig.activeTool);
-  const [currentImage, setCurrentImage] = useState<ProcessedImage | null>(null);
+  if (!routeConfig) return <NotFound />;
+  if (routeConfig.activeTool === 'info') return <InformationPage config={routeConfig} />;
+  return <Tools routeConfig={routeConfig} />;
+}
+
+function InformationPage({ config }: { config: RouteSeoConfig }) {
+  return (
+    <main className="mx-auto max-w-3xl space-y-8 px-4 py-12">
+      <nav aria-label="Site information" className="flex flex-wrap gap-4 text-sm underline">
+        <Link to="/">AIremover</Link>
+        <Link to="/about">About</Link>
+        <Link to="/privacy">Privacy</Link>
+      </nav>
+      <header className="space-y-3">
+        <h1 className="text-3xl font-bold">{config.h1}</h1>
+        <p>{config.subtitle}</p>
+      </header>
+      {config.contentSections.map(({ heading, body }) => (
+        <section key={heading} className="space-y-2">
+          <h2 className="text-xl font-semibold">{heading}</h2>
+          {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </section>
+      ))}
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold">Contact</h2>
+        <p>Report a bug or request a feature through the public repository. Keep private files and metadata out of reports.</p>
+        <a className="underline" href="https://github.com/mihardik9/AI-MetaData-Remover/issues">AIremover on GitHub</a>
+      </section>
+    </main>
+  );
+}
+
+function Tools({ routeConfig }: { routeConfig: RouteSeoConfig }) {
+  const { pathname, navigate } = useRouter();
+
+  const [activeTool, setActiveTool] = useState(routeConfig.activeTool);
+  const [images, setImages] = useState<ProcessedImage[]>([]);
+  const [selectedImage, setSelectedImage] = useState(0);
+  const [batchErrors, setBatchErrors] = useState<string[]>([]);
+  const [progress, setProgress] = useState('');
+  const [isZipping, setIsZipping] = useState(false);
+  const currentImage = images[selectedImage];
+  const readyImages = images.filter((image) => image.status === 'ready' && image.cleanedBlob);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [processingError, setProcessingError] = useState('');
+  const imageBusy = useRef(false);
+  const inTools = useRef(true);
   const [inspectImage, setInspectImage] = useState<ProcessedImage | null>(null);
 
   // Sync active tool state with route changes
@@ -49,40 +113,46 @@ export default function App() {
     prefixCleanName: false,
   });
 
+  useEffect(() => {
+    inTools.current = true;
+    return () => { inTools.current = false; };
+  }, []);
+
   // Clean up object URLs when replacing or unmounting
   useEffect(() => {
     return () => {
-      if (currentImage?.originalUrl) URL.revokeObjectURL(currentImage.originalUrl);
-      if (currentImage?.cleanedUrl) URL.revokeObjectURL(currentImage.cleanedUrl);
+      for (const image of images) {
+        URL.revokeObjectURL(image.originalUrl);
+        if (image.cleanedUrl) URL.revokeObjectURL(image.cleanedUrl);
+      }
     };
-  }, [currentImage]);
+  }, [images]);
 
   const processFile = async (file: File, currentConfig: SanitizationConfig): Promise<ProcessedImage> => {
+    if (file.size > 25 * 1024 * 1024) throw new Error('Choose an image of 25 MB or less.');
+    const signature = new Uint8Array(await file.slice(0, 64).arrayBuffer());
+    const type = detectImageType(signature);
+    if (!type) throw new Error('Choose a valid PNG, JPEG, WebP or AVIF image.');
+    if (file.type !== type) file = new File([file], file.name, { type, lastModified: file.lastModified });
     const id = Math.random().toString(36).substring(2, 9) + '_' + Date.now();
     const originalUrl = URL.createObjectURL(file);
     const startTime = performance.now();
 
-    // 1. Initial image dimensions
-    let originalWidth = 0;
-    let originalHeight = 0;
+    const img = new Image();
+    img.src = originalUrl;
+    let analysis;
     try {
-      const img = new Image();
-      img.src = originalUrl;
-      await new Promise((resolve) => {
-        img.onload = () => {
-          originalWidth = img.naturalWidth;
-          originalHeight = img.naturalHeight;
-          resolve(null);
-        };
-        img.onerror = () => resolve(null);
-      });
-    } catch {
-      // Fallback
+      await img.decode();
+      if (img.naturalWidth * img.naturalHeight > 40_000_000) {
+        throw new Error('Choose an image with at most 40 megapixels.');
+      }
+      analysis = await analyzeImageMetadata(await file.arrayBuffer());
+    } catch (error) {
+      URL.revokeObjectURL(originalUrl);
+      throw error;
     }
-
-    // 2. Binary analysis of AI tags, prompts, EXIF, and C2PA
-    const buffer = await file.arrayBuffer();
-    const analysis = await analyzeImageMetadata(buffer);
+    const originalWidth = img.naturalWidth;
+    const originalHeight = img.naturalHeight;
 
     // 3. Sanitization (lossless binary surgery or 100% quality canvas re-encode)
     let cleanedBlob: Blob | undefined;
@@ -91,12 +161,14 @@ export default function App() {
     let cleanedWidth = originalWidth;
     let cleanedHeight = originalHeight;
     let postAnalysis;
+    let reencoded = false;
 
     try {
       const result = await sanitizeImage(file, currentConfig);
       cleanedBlob = result.blob;
       cleanedUrl = URL.createObjectURL(result.blob);
       cleanedFormat = result.mimeType;
+      reencoded = result.reencoded;
       cleanedWidth = result.width;
       cleanedHeight = result.height;
 
@@ -104,7 +176,7 @@ export default function App() {
       const postBuffer = await result.blob.arrayBuffer();
       postAnalysis = await analyzeImageMetadata(postBuffer);
     } catch (err: any) {
-      console.error('Sanitization error:', err);
+      if (cleanedUrl) URL.revokeObjectURL(cleanedUrl);
       return {
         id,
         file,
@@ -140,6 +212,7 @@ export default function App() {
       cleanedFormat,
       cleanedWidth,
       cleanedHeight,
+      reencoded,
       postAnalysis,
       status: 'ready',
       processingTimeMs,
@@ -148,20 +221,58 @@ export default function App() {
 
   const handleFilesSelected = useCallback(
     async (files: File[]) => {
-      if (!files || files.length === 0) return;
+      if (!files.length || imageBusy.current) return;
+      if (files.length > 10 || files.reduce((bytes, file) => bytes + file.size, 0) > 50 * 1024 * 1024) {
+        setProcessingError('Select at most 10 images and 50 MB total.');
+        return;
+      }
+      imageBusy.current = true;
       setIsProcessing(true);
-
-      // Clean previously loaded URLs to prevent memory buildup
-      if (currentImage?.originalUrl) URL.revokeObjectURL(currentImage.originalUrl);
-      if (currentImage?.cleanedUrl) URL.revokeObjectURL(currentImage.cleanedUrl);
-
-      // Process the target file directly
-      const targetFile = files[0];
-      const result = await processFile(targetFile, config);
-      setCurrentImage(result);
-      setIsProcessing(false);
+      setProcessingError('');
+      setBatchErrors([]);
+      const results: ProcessedImage[] = [];
+      const failures: string[] = [];
+      let outputBytes = 0;
+      try {
+        for (const [index, file] of files.entries()) {
+          setProgress(`Processing image ${index + 1} of ${files.length}`);
+          try {
+            const image = await processFile(file, config);
+            if (image.status === 'error') {
+              URL.revokeObjectURL(image.originalUrl);
+              failures.push(`${file.name}: ${image.errorMessage || 'Unable to process the image.'}`);
+            } else if (outputBytes + (image.cleanedSize ?? 0) > 100 * 1024 * 1024) {
+              URL.revokeObjectURL(image.originalUrl);
+              if (image.cleanedUrl) URL.revokeObjectURL(image.cleanedUrl);
+              failures.push(`${file.name}: Total cleaned output exceeds 100 MB.`);
+            } else {
+              outputBytes += image.cleanedSize ?? 0;
+              results.push(image);
+            }
+          } catch (error) {
+            const message = error instanceof Error ? error.message : 'Unable to process the image.';
+            failures.push(`${file.name}: ${message}`);
+          }
+        }
+        if (!inTools.current) {
+          for (const image of results) {
+            URL.revokeObjectURL(image.originalUrl);
+            if (image.cleanedUrl) URL.revokeObjectURL(image.cleanedUrl);
+          }
+          return;
+        }
+        if (results.length) {
+          setSelectedImage(0);
+          setImages(results);
+        }
+        setBatchErrors(failures);
+      } finally {
+        imageBusy.current = false;
+        setIsProcessing(false);
+        setProgress('');
+      }
     },
-    [config, currentImage]
+    [config]
   );
 
   const getCleanFileName = (img: ProcessedImage): string => {
@@ -199,10 +310,42 @@ export default function App() {
     document.body.removeChild(link);
   };
 
+  const handleDownloadZip = async () => {
+    setIsZipping(true);
+    setProcessingError('');
+    try {
+      const { default: JSZip } = await import('jszip');
+      const archive = new JSZip();
+      const filenames = new Set<string>();
+      for (const image of readyImages) {
+        if (!image.cleanedBlob) continue;
+        const filename = getCleanFileName(image).replace(/[\/\\\x00-\x1f]/g, '_');
+        const extensionAt = filename.lastIndexOf('.');
+        let unique = filename;
+        for (let i = 2; filenames.has(unique.toLowerCase()); i++) {
+          unique = `${filename.slice(0, extensionAt)}-${i}${filename.slice(extensionAt)}`;
+        }
+        filenames.add(unique.toLowerCase());
+        archive.file(unique, await image.cleanedBlob.arrayBuffer());
+      }
+      const zipUrl = URL.createObjectURL(await archive.generateAsync({ type: 'blob' }));
+      const link = document.createElement('a');
+      link.href = zipUrl;
+      link.download = 'airemover-cleaned-images.zip';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(zipUrl), 1000);
+    } catch {
+      setProcessingError('Unable to create the ZIP. Individual downloads are still available.');
+    } finally {
+      setIsZipping(false);
+    }
+  };
+
   const handleReset = () => {
-    if (currentImage?.originalUrl) URL.revokeObjectURL(currentImage.originalUrl);
-    if (currentImage?.cleanedUrl) URL.revokeObjectURL(currentImage.cleanedUrl);
-    setCurrentImage(null);
+    setProcessingError('');
+    setBatchErrors([]);
+    setInspectImage(null);
+    setImages([]);
   };
 
   const handleTabSwitch = (tool: 'image' | 'pdf' | 'hyphen') => {
@@ -327,6 +470,14 @@ export default function App() {
             {/* Ad Slot */}
             <AdBanner slot="3517457575" />
 
+            {processingError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{processingError}</p>}
+            <p role="status" className="text-sm">{progress}</p>
+            {batchErrors.length > 0 && (
+              <ul role="alert" className="list-disc space-y-1 pl-5 text-sm text-red-700 dark:text-red-300">
+                {batchErrors.map((message, index) => <li key={index}>{message}</li>)}
+              </ul>
+            )}
+
             {/* Active Cleaned Image OR Upload DropZone */}
             {currentImage ? (
               <section aria-label="Cleaned Image Output" className="space-y-4">
@@ -344,7 +495,19 @@ export default function App() {
                   </button>
                 </div>
 
+                {images.length > 1 && (
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label htmlFor="batch-image" className="text-sm font-semibold">Inspect image</label>
+                    <select id="batch-image" value={selectedImage} onChange={(event) => setSelectedImage(Number(event.target.value))} className="max-w-full rounded border border-neutral-300 bg-white px-2 py-1 text-sm dark:border-neutral-700 dark:bg-neutral-900">
+                      {images.map((image, index) => <option key={image.id} value={index}>{index + 1}. {image.name}</option>)}
+                    </select>
+                    <button type="button" disabled={isZipping} onClick={handleDownloadZip} className="rounded bg-neutral-900 px-3 py-2 text-sm font-semibold text-white dark:bg-neutral-100 dark:text-neutral-900">
+                      {isZipping ? 'Creating ZIP…' : `Download ${readyImages.length} images as ZIP`}
+                    </button>
+                  </div>
+                )}
                 <ImageCard
+                  key={currentImage.id}
                   image={currentImage}
                   onDownload={handleDownload}
                   onReset={handleReset}
@@ -375,7 +538,7 @@ export default function App() {
                       <CheckCircle2 className="w-5 h-5 stroke-[2]" />
                     </div>
                     <h3 className="font-bold text-neutral-900 dark:text-neutral-100 text-sm mb-1">
-                      100% Original Quality
+                      Original image data when supported
                     </h3>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                       Maintains identical image pixels with zero compression loss. The visual image is completely indistinguishable from the original.
@@ -398,14 +561,14 @@ export default function App() {
             )}
 
             {/* Dedicated SEO Knowledge & FAQ Section - Rendered only on dedicated landing pages, never on homepage */}
-            {routeConfig.path !== '/' && (
+            {routeConfig.contentSections.length > 0 && (
               <SeoKnowledgeSection routeConfig={routeConfig} />
             )}
           </>
         ) : activeTool === 'pdf' ? (
           <>
             <PdfRemover routeConfig={routeConfig} />
-            {routeConfig.path !== '/' && (
+            {routeConfig.contentSections.length > 0 && (
               <SeoKnowledgeSection routeConfig={routeConfig} />
             )}
           </>
@@ -413,7 +576,7 @@ export default function App() {
           <>
             <HyphenRemover />
             {/* Dedicated SEO Knowledge & FAQ Section for Hyphen Remover page */}
-            {routeConfig.path !== '/' && (
+            {routeConfig.contentSections.length > 0 && (
               <SeoKnowledgeSection routeConfig={routeConfig} />
             )}
           </>
@@ -431,7 +594,7 @@ export default function App() {
             </div>
 
             <div className="text-center md:text-right text-neutral-500 dark:text-neutral-400">
-              100% Client-Side Privacy • Lossless Processing for Midjourney, SD, DALL-E &amp; Flux
+              Image, PDF and text tools
             </div>
           </div>
 
@@ -449,9 +612,6 @@ export default function App() {
             <Link to="/exif-remover" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
               EXIF Remover
             </Link>
-            <Link to="/remove-metadata-online" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
-              Remove Metadata Online
-            </Link>
             <Link to="/ai-tag-remover" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
               AI Tag Remover
             </Link>
@@ -464,6 +624,8 @@ export default function App() {
             <Link to="/remove-ai-metadata" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
               Remove AI Metadata
             </Link>
+            <Link to="/about" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">About</Link>
+            <Link to="/privacy" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">Privacy</Link>
             <Link to="/remove-ai-metadata-from-images" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
               Remove AI Metadata from Images
             </Link>

@@ -99,7 +99,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
           <span>•</span>
           <span className="uppercase">{image.cleanedFormat.replace('image/', '')}</span>
           <span>•</span>
-          <span className="text-emerald-700 dark:text-emerald-400 font-semibold">100% Quality</span>
+          <span className="text-emerald-700 dark:text-emerald-400 font-semibold">{image.reencoded ? 'Re-encoded' : image.status === 'ready' ? 'Original image data' : 'Processing failed'}</span>
         </div>
       </div>
 
@@ -144,13 +144,13 @@ export const ImageCard: React.FC<ImageCardProps> = ({
             {image.status === 'ready' && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>Sanitized: 0 AI Tags Remaining</span>
+                <span>{image.postAnalysis ? `Output scan: ${image.postAnalysis.tagsFound.length} metadata entries detected` : 'Output scan unavailable'}</span>
               </span>
             )}
 
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700">
               <Sparkles className="w-3 h-3 text-neutral-500" />
-              <span>100% Original Quality</span>
+              <span>{image.reencoded ? 'Re-encoding can change quality or color' : 'Image data kept when supported'}</span>
             </span>
           </div>
 

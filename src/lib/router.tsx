@@ -10,12 +10,12 @@ const RouterContext = createContext<RouterContextType>({
   navigate: () => {},
 });
 
-export const RouterProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const RouterProvider: React.FC<{ children: ReactNode; initialPath?: string }> = ({ children, initialPath }) => {
   const [pathname, setPathname] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       return window.location.pathname || '/';
     }
-    return '/';
+    return initialPath ?? '/';
   });
 
   useEffect(() => {

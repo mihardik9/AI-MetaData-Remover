@@ -33,10 +33,10 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
               }
               className="bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 text-xs rounded-lg px-2.5 py-1 font-medium focus:ring-1 focus:ring-neutral-900 dark:focus:ring-neutral-100 focus:outline-hidden"
             >
-              <option value="auto">Original Format (100% Quality)</option>
-              <option value="png">PNG (Lossless)</option>
-              <option value="jpeg">JPEG (Max 100% Quality)</option>
-              <option value="webp">WebP (Optimized)</option>
+              <option value="auto">Original format when supported</option>
+              <option value="png">PNG</option>
+              <option value="jpeg">JPEG</option>
+              <option value="webp">WebP</option>
             </select>
           </div>
 
@@ -57,7 +57,7 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
 
         <div className="hidden sm:flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Lossless Bit-Level Quality</span>
+          <span>Format conversion re-encodes the image</span>
         </div>
       </div>
     </div>
