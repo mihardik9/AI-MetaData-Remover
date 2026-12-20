@@ -102,6 +102,8 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesSelected, isProcessin
           ref={fileInputRef}
           type="file"
           id="file-upload-input"
+          multiple
+          disabled={isProcessing}
           accept="image/png,image/jpeg,image/webp,image/avif"
           onChange={handleFileInputChange}
           className="hidden"
@@ -116,7 +118,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesSelected, isProcessin
         </h3>
         
         <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto mb-6">
-          Supports PNG, JPEG, WebP & AVIF. Instantly strips prompts, C2PA Content Credentials, ComfyUI graphs, and EXIF tags with 100% quality retention.
+          Select up to 10 PNG, JPEG, WebP or browser-supported AVIF images. Limit 25 MB per file and 50 MB total.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -126,7 +128,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesSelected, isProcessin
             className="px-5 py-2.5 bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-100 dark:hover:bg-white text-white dark:text-neutral-900 rounded-xl text-sm font-semibold tracking-tight transition-colors shadow-sm inline-flex items-center gap-2"
           >
             <ImageIcon className="w-4 h-4" />
-            Browse Image
+            Browse Images
           </button>
           
           <div className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 rounded-xl text-xs font-medium border border-neutral-200 dark:border-neutral-700">
@@ -139,7 +141,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesSelected, isProcessin
         <div className="mt-8 pt-6 border-t border-neutral-100 dark:border-neutral-800 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-500 dark:text-neutral-400">
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>100% Quality & Client-Side</span>
+            <span>Browser processing</span>
           </div>
           <div className="flex items-center gap-1.5">
             <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400" />

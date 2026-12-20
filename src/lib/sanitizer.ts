@@ -6,11 +6,11 @@ import { CleanEngine, CleanFormat, SanitizationConfig } from '../types';
 export async function sanitizeImage(
   file: File,
   config: SanitizationConfig
-): Promise<{ blob: Blob; mimeType: string; width: number; height: number }> {
+): Promise<{ blob: Blob; mimeType: string; width: number; height: number; reencoded: boolean }> {
   const mimeType = resolveMimeType(file, config.format);
 
   // If maintaining original format or binary engine is requested, try lossless binary strip first
-  const tryBinary = config.engine === 'binary' || (config.format === 'auto' && (file.type.includes('png') || file.type.includes('jpeg')));
+  const tryBinary = config.format === 'auto' && config.engine === 'binary';
 
   if (tryBinary) {
     try {
@@ -21,6 +21,7 @@ export async function sanitizeImage(
         return {
           blob: new Blob([stripped], { type: file.type }),
           mimeType: file.type,
+          reencoded: false,
           width,
           height,
         };
@@ -50,7 +51,7 @@ async function sanitizeViaCanvas(
   file: File,
   mimeType: string,
   quality: number
-): Promise<{ blob: Blob; mimeType: string; width: number; height: number }> {
+): Promise<{ blob: Blob; mimeType: string; width: number; height: number; reencoded: boolean }> {
   let imgBitmap: ImageBitmap | HTMLImageElement;
   let width = 0;
   let height = 0;
@@ -127,7 +128,8 @@ async function sanitizeViaCanvas(
 
   return {
     blob: cleanBlob,
-    mimeType,
+    mimeType: cleanBlob.type || mimeType,
+    reencoded: true,
     width,
     height,
   };
@@ -181,12 +183,14 @@ function stripPngChunks(bytes: Uint8Array): ArrayBuffer {
   // Retain PNG signature (8 bytes)
   // Keep only IHDR, PLTE, IDAT, IEND, tRNS, sRGB, gAMA
   // Discard tEXt, zTXt, iTXt, eXIf, caDA, caHA, dSIG
-  const allowedChunks = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'sRGB', 'gAMA']);
+  const allowedChunks = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'sRGB', 'gAMA', 'cHRM', 'iCCP', 'cICP', 'sBIT', 'acTL', 'fcTL', 'fdAT']);
+  const view = new DataView(bytes.buffer);
   const chunksToKeep: Uint8Array[] = [bytes.subarray(0, 8)];
 
   let offset = 8;
-  while (offset + 8 <= bytes.length) {
-    const length = (bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3];
+  let reachedEnd = false;
+  while (offset + 12 <= bytes.length) {
+    const length = view.getUint32(offset);
     const chunkType = String.fromCharCode(bytes[offset + 4], bytes[offset + 5], bytes[offset + 6], bytes[offset + 7]);
     const totalChunkLength = 12 + length; // 4 len + 4 type + data + 4 crc
 
@@ -196,8 +200,13 @@ function stripPngChunks(bytes: Uint8Array): ArrayBuffer {
       chunksToKeep.push(bytes.subarray(offset, offset + totalChunkLength));
     }
 
+    if (chunkType === 'IEND') {
+      reachedEnd = true;
+      break;
+    }
     offset += totalChunkLength;
   }
+  if (!reachedEnd) throw new Error('Incomplete PNG file.');
 
   const totalLength = chunksToKeep.reduce((acc, curr) => acc + curr.length, 0);
   const result = new Uint8Array(totalLength);

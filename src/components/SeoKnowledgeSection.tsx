@@ -229,9 +229,9 @@ export const SeoKnowledgeSection: React.FC<SeoKnowledgeSectionProps> = ({ routeC
           </Link>
 
           <Link
-            to="/remove-metadata-online"
+            to="/"
             className={`p-3.5 rounded-xl bg-white dark:bg-neutral-900 border transition-all group flex items-start gap-3 ${
-              routeConfig.path === '/remove-metadata-online'
+              routeConfig.path === '/'
                 ? 'border-neutral-900 dark:border-neutral-100 ring-1 ring-neutral-900 dark:ring-neutral-100'
                 : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600'
             }`}

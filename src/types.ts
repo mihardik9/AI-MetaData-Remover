@@ -35,6 +35,7 @@ export interface ProcessedImage {
   cleanedUrl?: string;
   cleanedSize?: number;
   cleanedFormat: string;
+  reencoded?: boolean;
   cleanedWidth?: number;
   cleanedHeight?: number;
   postAnalysis?: AnalysisResult;

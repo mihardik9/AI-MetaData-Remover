@@ -16,11 +16,9 @@ import {
   AlertCircle,
   Code2,
 } from 'lucide-react';
-import {
+import type {
   PdfCleanOptions,
   ProcessedPdf,
-  sanitizePdfFile,
-  createDemoPdfFile,
   PdfTagCategory,
 } from '../lib/pdfMetadata';
 import { RouteSeoConfig } from '../lib/seoConfig';
@@ -84,6 +82,7 @@ function getCategoryMeta(category: PdfTagCategory): { label: string; className: 
 
 export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
   const [options, setOptions] = useState<PdfCleanOptions>(DEFAULT_OPTIONS);
+  const [processingError, setProcessingError] = useState('');
   const [currentPdf, setCurrentPdf] = useState<ProcessedPdf | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -101,14 +100,17 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
   const processPdf = useCallback(
     async (file: File, activeOptions: PdfCleanOptions) => {
       setIsProcessing(true);
+      setProcessingError('');
       try {
+        if (file.size > 50 * 1024 * 1024) throw new Error('Choose a PDF of 50 MB or less.');
+        const { sanitizePdfFile } = await import('../lib/pdfMetadata');
         const result = await sanitizePdfFile(file, activeOptions);
         setCurrentPdf((prev) => {
           if (prev?.cleanedUrl) URL.revokeObjectURL(prev.cleanedUrl);
           return result;
         });
       } catch (err) {
-        console.error('PDF processing failed:', err);
+        setProcessingError(err instanceof Error ? err.message : 'Unable to process the PDF.');
       } finally {
         setIsProcessing(false);
       }
@@ -167,10 +169,11 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
     e.stopPropagation();
     setIsProcessing(true);
     try {
+      const { createDemoPdfFile } = await import('../lib/pdfMetadata');
       const demoFile = await createDemoPdfFile();
       await processPdf(demoFile, options);
     } catch (err) {
-      console.error('Failed to generate demo PDF:', err);
+      setProcessingError('Unable to load the demo PDF.');
       setIsProcessing(false);
     }
   };
@@ -204,6 +207,7 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
 
   return (
     <div id="pdf-metadata-remover-root" className="w-full">
+      {processingError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{processingError}</p>}
       {/* Intro Header */}
       <section aria-labelledby="pdf-tool-heading" className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-neutral-200/70 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-full text-xs font-semibold mb-3">

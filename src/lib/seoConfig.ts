@@ -5,7 +5,7 @@ export interface RouteSeoConfig {
   metaDescription: string;
   h1: string;
   subtitle: string;
-  activeTool: 'image' | 'pdf' | 'hyphen';
+  activeTool: 'image' | 'pdf' | 'hyphen' | 'info';
   badgeText: string;
   keywords: string;
   ogTitle: string;
@@ -34,18 +34,33 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
     path: '/',
     canonicalUrl: `${BASE_CANONICAL_DOMAIN}/`,
     title: 'AI Metadata Remover – Remove Hidden Metadata Online | Airemover',
-    metaDescription: 'Remove AI metadata, EXIF data, author information and hidden file tags online with Airemover. Clean supported images quickly and securely with 100% privacy.',
+    metaDescription: 'Use AIremover’s free browser tools to inspect and remove selected metadata from supported images and PDFs. Try a demo and check the cleaned copy.',
     h1: 'AI Metadata Remover',
     subtitle: 'Remove AI metadata, EXIF markers, generation prompts, and C2PA Content Credentials from supported files online with complete client-side privacy.',
     activeTool: 'image',
-    badgeText: '100% Quality Preserved • Prompts & EXIF Purged',
+    badgeText: 'Image metadata inspection and cleanup',
     keywords: 'AI metadata remover, metadata remover, remove metadata online, remove AI metadata, image metadata remover, EXIF remover, remove EXIF data, clean image metadata, remove hidden metadata',
     ogTitle: 'AI Metadata Remover – Remove Hidden Metadata Online | Airemover',
-    ogDescription: 'Remove AI metadata, EXIF data, author information and hidden file tags online with Airemover. 100% client-side privacy.',
-    sectionHeading: '',
-    sectionDescription: '',
+    ogDescription: 'Inspect and remove selected metadata from supported images and PDFs in your browser.',
+    sectionHeading: 'Remove metadata online without uploading your files',
+    sectionDescription: 'Choose the image or PDF tool for your file type and review the metadata the tool detects.',
     featurePillars: [],
-    contentSections: [],
+    contentSections: [
+      {
+        heading: 'Clean a copy and check the result',
+        body: [
+          'Open a supported file or load a demo. The image tool reports detected tags before and after cleanup. Select up to ten images, then download the cleaned results individually or as a ZIP. The PDF tool lets you choose which document-property groups to remove.',
+          'Download the cleaned copy before sharing it. Check that the image orientation or PDF layout still looks right and use a separate metadata viewer when the result matters.',
+        ],
+      },
+      {
+        heading: 'What changes during cleanup',
+        body: [
+          'The default image mode edits supported containers. If the tool needs to re-encode an image or you choose an output conversion, the resulting file can differ in quality, color, or transparency.',
+          'Metadata cleaning does not redact the visible contents of a file and does not guarantee a change in watermark detection, AI detection, or platform labels.',
+        ],
+      },
+    ],
     faqList: [],
   },
 
@@ -292,87 +307,6 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
     ],
   },
 
-  '/remove-metadata-online': {
-    path: '/remove-metadata-online',
-    canonicalUrl: `${BASE_CANONICAL_DOMAIN}/remove-metadata-online`,
-    title: 'Remove Metadata Online – Free In-Browser Metadata Scrubber | AIremover',
-    metaDescription: 'Remove metadata online for free. Understand what metadata is, supported file types, and how client-side in-browser processing scrubs files with zero server uploads.',
-    h1: 'Remove Metadata Online: Fast, Secure In-Browser Sanitization',
-    subtitle: 'Free, browser-based tool to remove hidden metadata, author information, EXIF markers, and AI prompts from your files online.',
-    activeTool: 'image',
-    badgeText: 'Zero-Upload Processing • In-Browser RAM Sanitization',
-    keywords: 'remove metadata online, clean metadata online, free online metadata remover, metadata scrubber online, strip file metadata online, browser metadata cleaner',
-    ogTitle: 'Remove Metadata Online – Free In-Browser Metadata Scrubber | AIremover',
-    ogDescription: 'Remove metadata online for free. Understand what metadata is, supported file types, and how client-side in-browser processing scrubs files with zero server uploads.',
-    sectionHeading: 'How In-Browser Online Metadata Sanitization Works',
-    sectionDescription: 'Learn what digital metadata entails, supported file formats, browser memory mechanics, and realistic sanitization boundaries.',
-    featurePillars: [
-      {
-        title: 'Instant Drag & Drop',
-        description: 'Drop your files into the browser window for instant in-memory inspection and sanitization without software installation.',
-        icon: 'sparkles',
-      },
-      {
-        title: 'Zero Server Transmission',
-        description: 'Runs entirely on your local machine using modern WebAssembly and JavaScript APIs. Zero bytes are uploaded to remote clouds.',
-        icon: 'lock',
-      },
-      {
-        title: 'Multi-Format Support',
-        description: 'Seamlessly cleans PNG, JPEG, WebP, and AVIF image files, stripping ancillary chunks while retaining pure visual clarity.',
-        icon: 'quality',
-      },
-    ],
-    contentSections: [
-      {
-        heading: 'What is Digital Metadata & What Hidden Data Does it Carry?',
-        body: [
-          'Metadata is commonly defined as "data about data." In digital files, metadata consists of hidden, non-visual headers and structural records that describe how the file was created, edited, and formatted.',
-          'Depending on the file origin, this hidden data can encompass camera settings, GPS coordinates, device serial numbers, creator names, copyright statements, software version histories, and complete generative AI prompt parameters.',
-        ],
-      },
-      {
-        heading: 'Supported Metadata Standards',
-        body: [
-          'Airemover supports the detection and removal of multiple metadata standards: EXIF (camera and exposure logs), IPTC Photo Metadata (author, title, keywords), Adobe XMP (extensible XML metadata packages), PNG text chunks (tEXt, zTXt, iTXt), and C2PA Content Credentials.',
-          'Our tool analyzes the binary structure of your uploaded file and purges these non-critical blocks while preserving the visual content.',
-        ],
-      },
-      {
-        heading: 'How Browser-Based Processing Protects Your Data',
-        body: [
-          'Traditional online conversion websites require you to upload your confidential files to remote servers, where they may be stored, analyzed, or cached indefinitely.',
-          'Airemover takes a fundamentally different architectural approach. Using client-side FileReader, HTML5 Canvas, and TypedArray binary manipulation, all processing takes place locally inside your web browser memory. Your files never travel across the internet.',
-        ],
-      },
-      {
-        heading: 'Technical Boundaries and Explicit Limitations',
-        body: [
-          'To ensure realistic expectations, it is important to understand the boundaries of metadata removal. Airemover cleans digital header records and non-visual metadata segments.',
-          'It cannot remove visible watermarks that have been burned directly into the image pixels (such as a visible photographer signature or logo). It also requires a modern browser with JavaScript enabled to execute local memory operations.',
-        ],
-      },
-    ],
-    faqList: [
-      {
-        question: 'How can I remove metadata online without installing software?',
-        answer: 'You can use Airemover directly in any desktop or mobile browser. Simply drag your file into the tool, and the metadata will be removed locally in your browser memory within seconds.',
-      },
-      {
-        question: 'Why is client-side metadata removal safer than conventional tools?',
-        answer: 'Client-side processing guarantees privacy because your files are never transmitted to a server or stored in a remote database. Everything happens inside your local device RAM.',
-      },
-      {
-        question: 'Does this tool support batch metadata removal?',
-        answer: 'Yes. You can process and clean multiple files sequentially with instant preview and download options.',
-      },
-      {
-        question: 'Will removing metadata reduce the file size?',
-        answer: 'Yes, especially for files with extensive ComfyUI workflows, high-resolution embedded thumbnails, or large XMP blocks, removing metadata often reduces file size by several kilobytes to megabytes.',
-      },
-    ],
-  },
-
   '/remove-ai-metadata': {
     path: '/remove-ai-metadata',
     canonicalUrl: `${BASE_CANONICAL_DOMAIN}/remove-ai-metadata`,
@@ -394,7 +328,7 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
         icon: 'sparkles',
       },
       {
-        title: 'Platform Neutrality',
+        title: 'File Metadata and Platform Labels',
         description: 'Prevent automated algorithms and portfolio platforms from deprioritizing your artwork based on embedded software tags.',
         icon: 'shield',
       },
@@ -449,8 +383,8 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
         answer: 'Yes. Airemover purges metadata from Midjourney, Flux.1, Stable Diffusion, ComfyUI, DALL-E 3, Adobe Firefly, and Leonardo.ai.',
       },
       {
-        question: 'Is it legal to remove AI metadata from my own creations?',
-        answer: 'Yes. As the creator or owner of the file, you have full authority to sanitize, edit, and manage the metadata attached to your creative assets.',
+        question: 'Which files should I edit?',
+        answer: 'Choose files you have permission to edit and check any sharing rules that apply to the intended destination.',
       },
     ],
   },
@@ -459,14 +393,14 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
     path: '/remove-ai-metadata-from-images',
     canonicalUrl: `${BASE_CANONICAL_DOMAIN}/remove-ai-metadata-from-images`,
     title: 'Remove AI Metadata from Images – PNG, JPG & WebP Sanitizer | AIremover',
-    metaDescription: 'Remove AI metadata specifically from images. Learn how PNG chunks, JPEG markers, and WebP containers store AI prompts, and strip them at 100% image quality.',
-    h1: 'Remove AI Metadata from Images: Lossless PNG, JPG & WebP Cleaner',
-    subtitle: 'Losslessly strip embedded AI prompts, EXIF tags, and C2PA Content Credentials from PNG, JPEG, WebP, and AVIF image files.',
+    metaDescription: 'Inspect metadata in PNG, JPEG and WebP images. Learn where prompts can be stored and when cleaning re-encodes the file.',
+    h1: 'Remove AI Metadata from Images: PNG, JPEG and WebP',
+    subtitle: 'Inspect the embedded metadata in supported images and check which entries the cleaner detects in the downloaded copy.',
     activeTool: 'image',
-    badgeText: 'Bit-Level Lossless Excision • PNG, JPG, WebP, AVIF',
+    badgeText: 'PNG, JPEG, WebP and browser-supported AVIF',
     keywords: 'remove AI metadata from images, clean image metadata, strip prompt from PNG, remove C2PA from JPEG, strip EXIF from AI image, lossless image metadata cleaner',
     ogTitle: 'Remove AI Metadata from Images – PNG, JPG & WebP Sanitizer | AIremover',
-    ogDescription: 'Losslessly strip embedded AI prompts, EXIF tags, and C2PA Content Credentials from PNG, JPEG, WebP, and AVIF image files.',
+    ogDescription: 'Inspect the embedded metadata in supported images and check which entries the cleaner detects in the downloaded copy.',
     sectionHeading: 'Format-Level AI Metadata Excision for PNG, JPG, & WebP',
     sectionDescription: 'A deep technical dive into image container specifications, chunk structures, application markers, and lossless metadata stripping.',
     featurePillars: [
@@ -482,7 +416,7 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
       },
       {
         title: 'WebP & AVIF Containers',
-        description: 'Navigates RIFF and ISOBMFF box hierarchies to eliminate non-critical metadata payloads cleanly.',
+        description: 'The current tool re-encodes WebP and supported AVIF inputs. Review the format, color, and transparency of the result.',
         icon: 'sliders',
       },
     ],
@@ -505,14 +439,14 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
         heading: 'JPEG Files: APP Markers & C2PA Provenance',
         body: [
           'JPEG files utilize Application (APP) marker segments ranging from 0xFFE1 to 0xFFEF. APP1 contains standard EXIF and Adobe XMP, while APP11 holds JUMBF (JPEG Universal Metadata Box Format) structures used by the C2PA Content Authenticity Initiative.',
-          'Airemover parses the marker stream and strips these application markers, preventing automated scanners from reading generation credentials.',
+          'The JPEG cleaner removes supported metadata markers. File metadata is only one signal a platform may consider when labeling content.',
         ],
       },
       {
         heading: 'WebP and AVIF Modern Container Structures',
         body: [
           'WebP uses the RIFF (Resource Interchange File Format) container, storing metadata in optional "EXIF" and "XMP " four-character code chunks. AVIF relies on the ISO Base Media File Format (ISOBMFF), packaging metadata into "meta" and "item" boxes.',
-          'Our sanitizer navigates both container architectures to purge synthetic media signatures while preserving full HDR color gamuts and transparency channels.',
+          'AIremover decodes these formats and writes a new image. Compare the original and output when HDR color, animation or transparency matters.',
         ],
       },
     ],
@@ -531,7 +465,7 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
       },
       {
         question: 'Can I clean high-resolution or large-dimension images?',
-        answer: 'Yes. Because processing runs in-browser with efficient array slicing, multi-megapixel images are processed quickly with low memory overhead.',
+        answer: 'The image tool accepts supported files up to 25 MB and 40 megapixels. Large inputs can still take longer or run out of browser memory.',
       },
     ],
   },
@@ -653,14 +587,14 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
         heading: 'Why Large Language Models Overuse Em Dashes (—)',
         body: [
           'One of the most noticeable stylistic traits of modern LLMs (including ChatGPT, Claude, and Gemini) is the repetitive use of em dashes (—) and en dashes (–). AI models are trained on diverse datasets where authors use em dashes to insert parenthetical thoughts into sentences.',
-          'In generated output, models tend to over-index on this syntactic pattern, inserting em dashes across consecutive sentences. This creates an unnatural, rhythmic cadence that human readers and automated AI detectors immediately recognize as machine-generated.',
+          'In generated output, models tend to over-index on this syntactic pattern, inserting em dashes across consecutive sentences. Use the punctuation that best fits the sentence and its intended emphasis.',
         ],
       },
       {
-        heading: 'The Impact on Readability and AI Content Detection',
+        heading: 'When to edit punctuation',
         body: [
           'While a single em dash can provide emphasis in well-crafted literature, stacking three or four dashes in a single paragraph disrupts reading flow. Sentences feel fragmented, staccato, and artificial.',
-          'Many AI detection algorithms incorporate dash frequency and sentence variance into their perplexity and burstiness metrics. Cleaning excessive dashes restores an organic, conversational rhythm that reads smoothly.',
+          'Review each replacement for changes in meaning and emphasis. Punctuation alone is not evidence of authorship.',
         ],
       },
       {
@@ -783,7 +717,72 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
   },
 };
 
-export function getSeoConfigForPath(pathname: string): RouteSeoConfig {
-  const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
-  return SEO_ROUTES[normalized] || SEO_ROUTES['/'];
+const information = [
+  {
+    path: '/about',
+    h1: 'About AIremover',
+    subtitle: 'AIremover provides browser tools for inspecting and cleaning file metadata and adjusting punctuation in text.',
+    contentSections: [
+      {
+        heading: 'Supported tools',
+        body: [
+          'The image tool accepts PNG, JPEG, WebP and browser-supported AVIF. The PDF tool works with readable, unencrypted PDFs. The text tool edits punctuation in pasted text.',
+          'The image and PDF tools inspect selected metadata before and after processing. Review the downloaded copy with an independent viewer before sharing sensitive files.',
+        ],
+      },
+      {
+        heading: 'Processing limitations',
+        body: [
+          'File metadata is separate from visible text, embedded annotations and image pixels. Metadata cleanup is not document redaction. PDF rewriting can affect digital signatures.',
+          'Image conversion may change color or compression, flatten transparency when exporting JPEG, or discard animation. Third-party detection and labeling can still apply after metadata cleanup.',
+        ],
+      },
+    ],
+  },
+  {
+    path: '/privacy',
+    h1: 'Privacy and file processing',
+    subtitle: 'How AIremover handles selected files and how the website uses third-party services.',
+    contentSections: [
+      {
+        heading: 'Files and text you select',
+        body: [
+          'The application reads files using browser file APIs. Its image and PDF tools create local downloads from processed bytes. Pasted text is processed by the browser text tool.',
+          'Review the output, file name and visible contents before sharing. If you choose a file on a shared device, clear it from the tool and manage your downloaded copy when finished.',
+        ],
+      },
+      {
+        heading: 'Website requests',
+        body: [
+          'The site loads Google Analytics, Google AdSense and Google Fonts. These services receive requests from your browser and may use cookies or similar technology according to their settings.',
+          'The site also stores the light or dark theme preference on your device. Browser preferences and extensions may affect requests and local storage.',
+        ],
+      },
+    ],
+  },
+];
+
+for (const entry of information) {
+  const title = `${entry.h1} | AIremover`;
+  SEO_ROUTES[entry.path] = {
+    ...entry,
+    title,
+    metaDescription: entry.subtitle,
+    canonicalUrl: `${BASE_CANONICAL_DOMAIN}${entry.path}`,
+    activeTool: 'info',
+    badgeText: '',
+    keywords: '',
+    ogTitle: title,
+    ogDescription: entry.subtitle,
+    sectionHeading: '',
+    sectionDescription: '',
+    featurePillars: [],
+    faqList: [],
+  };
+}
+
+export function getSeoConfigForPath(pathname: string): RouteSeoConfig | undefined {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  const path = normalized === '/remove-metadata-online' ? '/' : normalized;
+  return Object.hasOwn(SEO_ROUTES, path) ? SEO_ROUTES[path] : undefined;
 }
