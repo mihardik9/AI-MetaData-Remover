@@ -92,7 +92,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesSelected, isProcessin
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`relative group cursor-pointer rounded-2xl border-2 border-dashed transition-all duration-200 p-8 sm:p-12 text-center flex flex-col items-center justify-center bg-white dark:bg-neutral-900 ${
+        className={`relative group cursor-pointer rounded-2xl border-2 border-dashed transition-all duration-200 p-4 sm:p-12 text-center flex flex-col items-center justify-center bg-white dark:bg-neutral-900 ${
           isDragOver
             ? 'border-neutral-900 dark:border-neutral-100 bg-neutral-100/70 dark:bg-neutral-800/80 scale-[1.005]'
             : 'border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-50/50 dark:hover:bg-neutral-850/50 shadow-sm'
@@ -109,15 +109,15 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesSelected, isProcessin
           className="hidden"
         />
 
-        <div className="w-16 h-16 rounded-2xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-800 dark:text-neutral-200 mb-4 group-hover:scale-105 transition-transform duration-200 shadow-xs">
+        <div className="w-16 h-16 rounded-2xl bg-neutral-100 dark:bg-neutral-800 hidden sm:flex items-center justify-center text-neutral-800 dark:text-neutral-200 mb-4 group-hover:scale-105 transition-transform duration-200 shadow-xs">
           <Upload className="w-8 h-8 stroke-[1.75]" />
         </div>
 
-        <h3 className="text-xl font-bold text-neutral-900 dark:text-neutral-100 tracking-tight mb-2">
+        <h3 className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-neutral-100 tracking-tight mb-2">
           Drop your AI-generated image here
         </h3>
         
-        <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto mb-6">
+        <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto mb-3 sm:mb-6">
           Select up to 10 PNG, JPEG, WebP or browser-supported AVIF images. Limit 25 MB per file and 50 MB total.
         </p>
 
