@@ -20,6 +20,7 @@ export interface RouteSeoConfig {
   contentSections: {
     heading: string;
     body: string[];
+    links?: { path: string; label: string; download?: boolean }[];
   }[];
   faqList: {
     question: string;
@@ -718,6 +719,42 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
 };
 
 const information = [
+  {
+    path: '/metadata-cleaning-examples',
+    h1: 'Metadata cleanup examples for images and PDFs',
+    subtitle: 'Try three sample files and compare what the tools detect before and after cleanup.',
+    contentSections: [
+      {
+        heading: 'Remove GPS metadata from a JPEG',
+        body: [
+          'Download the sample JPEG below. It is a synthetic illustration with a GPS EXIF record set to 0° N, 0° E for testing. The coordinates do not describe a real capture location.',
+          'Open the EXIF tool, leave the output format on Original format when supported, and select the JPEG. Open the metadata inspector. The input lists a JPEG APP1 EXIF header. The image viewer reports that the EXIF block exists, but it does not display the exact coordinates from that block.',
+          'Download the cleaned copy and reopen it in an EXIF viewer that reads GPS coordinates. The sample’s GPS and camera fields should be absent. For your own photos, check the output orientation and look for identifying details in the picture before sharing.',
+        ],
+        links: [
+          { path: '/samples/gps-demo.jpg', label: 'Download the GPS sample JPEG', download: true },
+          { path: '/exif-remover', label: 'Open the EXIF remover' },
+        ],
+      },
+      {
+        heading: 'Remove embedded generation text from a PNG',
+        body: [
+          'Open the AI metadata tool and select the Stable Diffusion (SDXL) demo. The original inspector shows the embedded generation text. The sample is provided by AIremover so you can practice without sharing a personal file.',
+          'Keep the original output format, download the cleaned PNG, and open that copy in the tool again. For this sample the output scan reports zero detected metadata entries. The sample demonstrates removal of embedded file fields. It does not establish whether the image can be identified from its pixels.',
+        ],
+        links: [{ path: '/ai-metadata-remover', label: 'Open the AI metadata remover' }],
+      },
+      {
+        heading: 'Compare PDF author and document properties',
+        body: [
+          'Open the PDF remover and choose Load Demo Confidential PDF. The demo uses fabricated document details. Inspect the original values such as author, title, subject and keywords.',
+          'Keep the document info, dates, XMP and application data options selected. Download the cleaned PDF and reopen it in an independent PDF reader. Confirm that the page is still readable and that the author and title are absent in Document Properties.',
+          'Review the contents separately before sharing a real PDF. Text on the page, comments and attachments can still reveal information even after file-level properties have been cleaned.',
+        ],
+        links: [{ path: '/pdf-metadata-remover', label: 'Open the PDF metadata remover' }],
+      },
+    ],
+  },
   {
     path: '/about',
     h1: 'About AIremover',

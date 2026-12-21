@@ -62,6 +62,7 @@ function InformationPage({ config }: { config: RouteSeoConfig }) {
     <main className="mx-auto max-w-3xl space-y-8 px-4 py-12">
       <nav aria-label="Site information" className="flex flex-wrap gap-4 text-sm underline">
         <Link to="/">AIremover</Link>
+        <Link to="/metadata-cleaning-examples">Examples</Link>
         <Link to="/about">About</Link>
         <Link to="/privacy">Privacy</Link>
       </nav>
@@ -69,10 +70,19 @@ function InformationPage({ config }: { config: RouteSeoConfig }) {
         <h1 className="text-3xl font-bold">{config.h1}</h1>
         <p>{config.subtitle}</p>
       </header>
-      {config.contentSections.map(({ heading, body }) => (
+      {config.contentSections.map(({ heading, body, links }) => (
         <section key={heading} className="space-y-2">
           <h2 className="text-xl font-semibold">{heading}</h2>
           {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {links && (
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-sm font-medium underline">
+              {links.map(({ path, label, download }) => (
+                <li key={path}>
+                  {download ? <a href={path} download>{label}</a> : <Link to={path}>{label}</Link>}
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       ))}
       <section className="space-y-2">
@@ -624,6 +634,7 @@ function Tools({ routeConfig }: { routeConfig: RouteSeoConfig }) {
             <Link to="/remove-ai-metadata" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
               Remove AI Metadata
             </Link>
+            <Link to="/metadata-cleaning-examples" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">Metadata cleanup examples</Link>
             <Link to="/about" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">About</Link>
             <Link to="/privacy" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">Privacy</Link>
             <Link to="/remove-ai-metadata-from-images" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
