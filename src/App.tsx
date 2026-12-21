@@ -404,9 +404,9 @@ function Tools({ routeConfig }: { routeConfig: RouteSeoConfig }) {
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-10">
         {/* Tool Switcher Tabs */}
-        <div className="flex justify-center mb-6 sm:mb-8">
+        <div className="flex justify-center mb-4 sm:mb-8">
           <nav
             aria-label="Tool selection"
             className="inline-flex flex-wrap justify-center gap-1 p-1 rounded-xl bg-neutral-200/80 dark:bg-neutral-800/80 border border-neutral-300/60 dark:border-neutral-700/60 shadow-2xs"
@@ -458,7 +458,7 @@ function Tools({ routeConfig }: { routeConfig: RouteSeoConfig }) {
         {activeTool === 'image' ? (
           <>
             {/* Title & Introduction */}
-            <section aria-labelledby="main-heading" className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <section aria-labelledby="main-heading" className="text-center max-w-2xl mx-auto mb-5 sm:mb-10">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-neutral-200/70 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-full text-xs font-semibold mb-3">
                 <Sparkles className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100" />
                 <span>{routeConfig.badgeText}</span>
@@ -476,9 +476,6 @@ function Tools({ routeConfig }: { routeConfig: RouteSeoConfig }) {
               config={config}
               onChangeConfig={setConfig}
             />
-
-            {/* Ad Slot */}
-            <AdBanner slot="3517457575" />
 
             {processingError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{processingError}</p>}
             <p role="status" className="text-sm">{progress}</p>
@@ -571,6 +568,8 @@ function Tools({ routeConfig }: { routeConfig: RouteSeoConfig }) {
             )}
 
             {/* Dedicated SEO Knowledge & FAQ Section - Rendered only on dedicated landing pages, never on homepage */}
+            <AdBanner slot="3517457575" />
+
             {routeConfig.contentSections.length > 0 && (
               <SeoKnowledgeSection routeConfig={routeConfig} />
             )}

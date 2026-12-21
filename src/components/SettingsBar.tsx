@@ -12,10 +12,10 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
   onChangeConfig,
 }) => {
   return (
-    <div id="settings-bar" className="w-full bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-3.5 shadow-2xs mb-6 transition-colors">
+    <div id="settings-bar" className="w-full bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-3 sm:p-3.5 shadow-2xs mb-4 sm:mb-6 transition-colors">
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-1.5 text-neutral-800 dark:text-neutral-200 font-semibold">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+          <div className="hidden sm:flex items-center gap-1.5 text-neutral-800 dark:text-neutral-200 font-semibold">
             <Sliders className="w-3.5 h-3.5 text-neutral-500" />
             <span>Output Preference:</span>
           </div>
