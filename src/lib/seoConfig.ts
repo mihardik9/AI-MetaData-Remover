@@ -53,7 +53,10 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
           'Open a supported file or load a demo. The image tool reports detected tags before and after cleanup. Select up to ten images, then download the cleaned results individually or as a ZIP. The PDF tool lets you choose which document-property groups to remove.',
           'Download the cleaned copy before sharing it. Check that the image orientation or PDF layout still looks right and use a separate metadata viewer when the result matters.',
         ],
-        links: [{ path: '/ai-metadata-remover', label: 'Remove ComfyUI workflows and Stable Diffusion prompts' }],
+        links: [
+          { path: '/ai-metadata-remover', label: 'Remove ComfyUI workflows and Stable Diffusion prompts' },
+          { path: '/pdf-metadata-remover', label: 'Remove author names and other PDF metadata' },
+        ],
       },
       {
         heading: 'What changes during cleanup',
@@ -636,7 +639,7 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
     path: '/pdf-metadata-remover',
     canonicalUrl: `${BASE_CANONICAL_DOMAIN}/pdf-metadata-remover`,
     title: 'PDF Metadata Remover – Strip Author, Creator & XMP Online | AIremover',
-    metaDescription: 'Remove hidden PDF metadata including Author, Title, Subject, Keywords, Creator, Producer, timestamps, and XMP XML streams directly in your browser with 100% privacy.',
+    metaDescription: 'Remove author names, document properties, dates and XMP from PDFs in your browser. Try a sample and check the cleaned copy before sharing.',
     h1: 'PDF Metadata Remover',
     subtitle: 'Strip hidden Document Info fields, author names, editing timestamps, XMP XML metadata streams, and private app data from PDF files without leaving your browser.',
     activeTool: 'pdf',
@@ -675,21 +678,22 @@ export const SEO_ROUTES: Record<string, RouteSeoConfig> = {
         heading: 'Why Strip PDF Metadata Before Sharing?',
         body: [
           'Sharing raw PDFs can unintentionally reveal personal names, company internal usernames, exact creation/revision schedules, software licenses, or confidential draft titles hidden in the file properties panel.',
-          'Whether you are submitting a resume, sending a legal contract, publishing a whitepaper, or distributing a client deliverable, scrubbing metadata ensures recipients only see the intended pages.',
+          'Before sending a résumé or client draft, check for an author name or internal title in Document Properties. Review the pages, comments and attachments separately for details you intend to withhold.',
         ],
       },
       {
-        heading: 'Selective Cleaning & Post-Clean Verification',
+        heading: 'Remove a PDF author name and verify the download',
         body: [
-          'AIremover lets you choose exactly which layers to purge: Document Info fields (including custom keys), Creation and Modification timestamps, XMP XML metadata streams, and application-specific PieceInfo dictionaries. Toggle any option and your loaded PDF updates immediately.',
-          'After writing the cleaned PDF bytes, the tool re-opens the output in memory to confirm the exact number of metadata entries remaining.',
+          'Choose Browse PDF to open an unencrypted PDF up to 50 MB, or select Load Demo Confidential PDF. Leave Document Info and XMP XML selected if you want to remove an author name that may be stored in both places. Review the scan of the cleaned copy before selecting Download Clean PDF.',
+          'Open the download in a separate PDF reader and check Author and Title in Document Properties. If the file contained XMP, use a viewer that reads XMP to check those fields as well. Open the pages to confirm they still look as expected.',
         ],
+        links: [{ path: '/metadata-cleaning-examples', label: 'Try the PDF document properties example' }],
       },
       {
         heading: 'Limitations & Encrypted Documents',
         body: [
           'AIremover removes file-level metadata dictionaries, timestamps, XMP packets, and PieceInfo blocks while preserving pages, text, fonts, images, and layout. It does not alter visible text inside pages, redact images, or modify password-protected PDFs.',
-          'If a PDF is encrypted or password-protected, unlock it first before uploading it for metadata removal.',
+          'Open only PDFs you can read without a password. Keep the original if it is digitally signed, as rewriting it can invalidate the signature.',
         ],
       },
     ],
