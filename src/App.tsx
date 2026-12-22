@@ -548,7 +548,7 @@ function Tools({ routeConfig }: { routeConfig: RouteSeoConfig }) {
                       Original image data when supported
                     </h3>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                      Maintains identical image pixels with zero compression loss. The visual image is completely indistinguishable from the original.
+                      Keeps the original compressed image data when the format supports it. Check the cleaned copy for changes in orientation or appearance.
                     </p>
                   </div>
 

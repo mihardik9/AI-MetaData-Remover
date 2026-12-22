@@ -20,3 +20,19 @@ When Search Console access is available, record export date, query, page, countr
 ## Development landing pages
 
 The homepage includes no-upload and batch guidance and is the canonical destination for the generic metadata remover URL. The existing EXIF, PDF, AI-generation workflow, format and punctuation material remains separately addressable. Terms in this tracker are still unmeasured. Fold closely related keywords into the relevant tool or guide page before considering further routes.
+
+## Competitor review — 22 December 2026 IST
+
+Five domains surfaced in public searches for AI metadata removal and related workflows. This comparison describes visible page content. It does not measure traffic, backlink strength, feature accuracy or a universal ranking order.
+
+| Site | Observed approach | Applied to AIremover |
+| --- | --- | --- |
+| [MetadataDesk](https://metadatadesk.com/remove-ai-metadata) | A tool-led page describes the workflow, then links to narrower tools and guides. | Add contextual links between the homepage, workflow tool, examples and image format guidance. |
+| [All Metadata Cleaner](https://allmetadatacleaner.com/) | Supported formats and batch limits appear by the tool. Its walkthrough describes the report and ZIP download. | Document AIremover’s actual file and batch limits and explain where to find the batch ZIP. |
+| [AI Footprint Remover](https://www.aifootprintremover.com/stable-diffusion-metadata-remover) | A workflow-specific page explains the difference between Stable Diffusion settings and ComfyUI graph data. | Give each workflow its own explanation on the existing AI workflow tool page. |
+| [TagWipe](https://tagwipe.com/remove-ai-label/) | A sample lets visitors try the tool immediately, and the walkthrough explains how to check the clean copy. | Walk through AIremover’s existing SDXL demo and compare the original and output scans. |
+| [Stripio](https://stripio.org/remove-stable-diffusion-metadata) | A concrete example report uses field names and directs readers to verify the result. | Name the fields readers should look for and explain why an EXIF-only reader may miss PNG text metadata. |
+
+The homepage targets the broad AI metadata remover query. The existing `/ai-metadata-remover` URL targets ComfyUI workflow and Stable Diffusion generation settings. Keep the format-focused route and example guide cross-linked. No new keyword landing pages were added.
+
+Search Console baseline through 20 December 2026 shows 13 impressions and zero clicks for “ai metadata remover” over the displayed 30 September–20 December window. That figure is a query-level baseline across the property. Compare query and landing-page data over equivalent windows after release.
