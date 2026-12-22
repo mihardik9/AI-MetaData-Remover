@@ -102,6 +102,11 @@ export const SeoKnowledgeSection: React.FC<SeoKnowledgeSectionProps> = ({ routeC
                 {paragraph}
               </p>
             ))}
+            {section.links?.map(({ path, label }) => (
+              <Link key={path} to={path} className="block text-sm font-medium underline underline-offset-4">
+                {label}
+              </Link>
+            ))}
           </div>
         ))}
       </article>
