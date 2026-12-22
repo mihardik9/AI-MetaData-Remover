@@ -394,7 +394,7 @@ function Tools({ routeConfig }: { routeConfig: RouteSeoConfig }) {
             {/* 100% Client-Side Privacy Badge */}
             <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg text-xs font-semibold">
               <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>100% Private (No Upload)</span>
+              <span>Files stay in your browser</span>
             </div>
 
             {/* Day and Night Mode Toggle */}
@@ -557,10 +557,10 @@ function Tools({ routeConfig }: { routeConfig: RouteSeoConfig }) {
                       <Lock className="w-5 h-5 stroke-[2]" />
                     </div>
                     <h3 className="font-bold text-neutral-900 dark:text-neutral-100 text-sm mb-1">
-                      100% Private &amp; Browser-Based
+                      Browser-based file processing
                     </h3>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                      Processes locally in your device memory. No photos, prompts, or data are ever uploaded to any external server.
+                      The tool processes selected files locally in your browser.
                     </p>
                   </div>
                 </div>

@@ -27,6 +27,7 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
             </label>
             <select
               id="format-select"
+              aria-describedby="image-format-note"
               value={config.format}
               onChange={(e) =>
                 onChangeConfig({ ...config, format: e.target.value as CleanFormat })
@@ -55,9 +56,9 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
           </label>
         </div>
 
-        <div className="hidden sm:flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+        <div id="image-format-note" className="flex items-center gap-1 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Format conversion re-encodes the image</span>
+          <span>Some formats and conversions re-encode the image</span>
         </div>
       </div>
     </div>
