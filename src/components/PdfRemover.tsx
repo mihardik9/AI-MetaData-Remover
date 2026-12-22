@@ -209,7 +209,7 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
     <div id="pdf-metadata-remover-root" className="w-full">
       {processingError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{processingError}</p>}
       {/* Intro Header */}
-      <section aria-labelledby="pdf-tool-heading" className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+      <section aria-labelledby="pdf-tool-heading" className="text-center max-w-2xl mx-auto mb-3 sm:mb-10">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-neutral-200/70 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-full text-xs font-semibold mb-3">
           <Sparkles className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100" />
           <span>{routeConfig.badgeText}</span>
@@ -228,7 +228,7 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
       {/* PDF Cleaning Options Bar */}
       <div
         id="pdf-settings-bar"
-        className="w-full bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-3.5 shadow-2xs mb-6 transition-colors"
+        className="w-full bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-3.5 shadow-2xs mb-4 sm:mb-6 transition-colors"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
@@ -300,9 +300,6 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
           </div>
         </div>
       </div>
-
-      {/* Ad Slot */}
-      <AdBanner slot="3517457575" />
 
       {/* Active Result OR Upload DropZone */}
       {currentPdf ? (
@@ -545,7 +542,7 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
               onDragLeave={handleDragLeave}
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
-              className={`relative group cursor-pointer rounded-2xl border-2 border-dashed transition-all duration-200 p-8 sm:p-12 text-center flex flex-col items-center justify-center bg-white dark:bg-neutral-900 ${
+              className={`relative group cursor-pointer rounded-2xl border-2 border-dashed transition-all duration-200 p-4 sm:p-12 text-center flex flex-col items-center justify-center bg-white dark:bg-neutral-900 ${
                 isDragOver
                   ? 'border-neutral-900 dark:border-neutral-100 bg-neutral-100/70 dark:bg-neutral-800/80 scale-[1.005]'
                   : 'border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-50/50 dark:hover:bg-neutral-850/50 shadow-sm'
@@ -560,7 +557,7 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
                 className="hidden"
               />
 
-              <div className="w-16 h-16 rounded-2xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-800 dark:text-neutral-200 mb-4 group-hover:scale-105 transition-transform duration-200 shadow-xs">
+              <div className="w-16 h-16 rounded-2xl bg-neutral-100 dark:bg-neutral-800 hidden sm:flex items-center justify-center text-neutral-800 dark:text-neutral-200 mb-4 group-hover:scale-105 transition-transform duration-200 shadow-xs">
                 {isProcessing ? (
                   <div className="w-7 h-7 border-2 border-neutral-900 dark:border-neutral-100 border-t-transparent rounded-full animate-spin" />
                 ) : (
@@ -572,9 +569,8 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
                 Drop your PDF document here
               </h3>
 
-              <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto mb-6">
-                Instantly strips Author, Title, Subject, Keywords, Creator, Producer, timestamps,
-                XMP XML streams, and hidden app data without altering text, fonts, or layout.
+              <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto mb-3 sm:mb-6">
+                Remove selected document properties and embedded metadata.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -668,6 +664,8 @@ export const PdfRemover: React.FC<PdfRemoverProps> = ({ routeConfig }) => {
           </div>
         </section>
       )}
+
+      <AdBanner slot="3517457575" />
 
       {/* PDF Metadata Inspection Modal */}
       {showInspectModal && currentPdf && (
